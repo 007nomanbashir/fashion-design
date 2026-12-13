@@ -1077,6 +1077,7 @@ function render() {
 }
 function schedule() { if (scheduled) return; scheduled = true; requestAnimationFrame(() => { scheduled = false; if (inst) render(); }); }
 function go() {
+  if (location.hash === '#home') history.replaceState(null, '', location.pathname + location.search);
   const next = (location.hash.replace('#', '') || 'home');
   const name = PAGES[next] ? next : 'home';
   if (inst && inst.componentWillUnmount) inst.componentWillUnmount();
